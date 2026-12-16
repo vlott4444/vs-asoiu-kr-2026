@@ -1,0 +1,16 @@
+0000: 7209  ADDI           R1, R0, 9                      ; line 6
+0001: 7400  ADDI           R2, R0, 0                      ; line 8
+0002: 8680  LW             R3, [R2+0]                     ; line 10
+0003: 8881  LW             R4, [R2+1]                     ; line 11
+0004: 6B18  SLT            R5, R4, R3                     ; line 12
+0005: BA01  BNE            R5, R0, 1                      ; line 13
+0006: C009  JMP            no_swap                        ; line 13
+0007: 9880  SW             R4, [R2+0]                     ; line 14
+0008: 9681  SW             R3, [R2+1]                     ; line 15
+0009: 7481  ADDI           R2, R2, 1                      ; line 17
+000A: A441  BEQ            R2, R1, 1                      ; line 18
+000B: C002  JMP            inner                          ; line 18
+000C: 727F  ADDI           R1, R1, -1                     ; line 19
+000D: A201  BEQ            R1, R0, 1                      ; line 20
+000E: C001  JMP            outer                          ; line 20
+000F: D000  HALT                                          ; line 21

@@ -1,0 +1,163 @@
+0000: F3E0  LUI            R1, 480                        ; line 11
+0001: FDE0  LUI            R6, 480                        ; line 12
+0002: 7D9F  ADDI           R6, R6, 31                     ; line 12
+0003: 7D81  ADDI           R6, R6, 1                      ; line 12
+0004: FFE0  LUI            R7, 480                        ; line 13
+0005: 7FD0  ADDI           R7, R7, 16                     ; line 13
+0006: 8440  LW             R2, [R1+0]                     ; line 15
+0007: 9442  SW             R2, [R1+2]                     ; line 16
+0008: 7601  ADDI           R3, R0, 1                      ; line 17
+0009: 2898  AND            R4, R2, R3                     ; line 18
+000A: B801  BNE            R4, R0, 1                      ; line 19
+000B: C012  JMP            p1_down                        ; line 19
+000C: 8600  LW             R3, [R0+0]                     ; line 20
+000D: 7801  ADDI           R4, R0, 1                      ; line 21
+000E: B701  BNE            R3, R4, 1                      ; line 22
+000F: C012  JMP            p1_down                        ; line 22
+0010: 76FF  ADDI           R3, R3, -1                     ; line 23
+0011: 9600  SW             R3, [R0+0]                     ; line 24
+0012: 7602  ADDI           R3, R0, 2                      ; line 26
+0013: 2898  AND            R4, R2, R3                     ; line 27
+0014: B801  BNE            R4, R0, 1                      ; line 28
+0015: C01C  JMP            p2_up                          ; line 28
+0016: 8600  LW             R3, [R0+0]                     ; line 29
+0017: 7806  ADDI           R4, R0, 6                      ; line 30
+0018: B701  BNE            R3, R4, 1                      ; line 31
+0019: C01C  JMP            p2_up                          ; line 31
+001A: 76C1  ADDI           R3, R3, 1                      ; line 32
+001B: 9600  SW             R3, [R0+0]                     ; line 33
+001C: 7604  ADDI           R3, R0, 4                      ; line 35
+001D: 2898  AND            R4, R2, R3                     ; line 36
+001E: B801  BNE            R4, R0, 1                      ; line 37
+001F: C026  JMP            p2_down                        ; line 37
+0020: 8601  LW             R3, [R0+1]                     ; line 38
+0021: 7801  ADDI           R4, R0, 1                      ; line 39
+0022: B701  BNE            R3, R4, 1                      ; line 40
+0023: C026  JMP            p2_down                        ; line 40
+0024: 76FF  ADDI           R3, R3, -1                     ; line 41
+0025: 9601  SW             R3, [R0+1]                     ; line 42
+0026: 7608  ADDI           R3, R0, 8                      ; line 44
+0027: 2898  AND            R4, R2, R3                     ; line 45
+0028: B801  BNE            R4, R0, 1                      ; line 46
+0029: C030  JMP            timer                          ; line 46
+002A: 8601  LW             R3, [R0+1]                     ; line 47
+002B: 7806  ADDI           R4, R0, 6                      ; line 48
+002C: B701  BNE            R3, R4, 1                      ; line 49
+002D: C030  JMP            timer                          ; line 49
+002E: 76C1  ADDI           R3, R3, 1                      ; line 50
+002F: 9601  SW             R3, [R0+1]                     ; line 51
+0030: 8590  LW             R2, [R6+16]                    ; line 53
+0031: 8606  LW             R3, [R0+6]                     ; line 54
+0032: B4C1  BNE            R2, R3, 1                      ; line 55
+0033: C006  JMP            game                           ; line 55
+0034: 9406  SW             R2, [R0+6]                     ; line 56
+0035: 8403  LW             R2, [R0+3]                     ; line 57
+0036: 8605  LW             R3, [R0+5]                     ; line 58
+0037: 0498  ADD            R2, R2, R3                     ; line 59
+0038: B401  BNE            R2, R0, 1                      ; line 60
+0039: C03F  JMP            top_wall                       ; line 60
+003A: 7807  ADDI           R4, R0, 7                      ; line 61
+003B: B501  BNE            R2, R4, 1                      ; line 62
+003C: C044  JMP            bottom_wall                    ; line 62
+003D: 9403  SW             R2, [R0+3]                     ; line 63
+003E: C048  JMP            horizontal                     ; line 64
+003F: 7401  ADDI           R2, R0, 1                      ; line 66
+0040: 9403  SW             R2, [R0+3]                     ; line 67
+0041: 7601  ADDI           R3, R0, 1                      ; line 68
+0042: 9605  SW             R3, [R0+5]                     ; line 69
+0043: C048  JMP            horizontal                     ; line 70
+0044: 7406  ADDI           R2, R0, 6                      ; line 72
+0045: 9403  SW             R2, [R0+3]                     ; line 73
+0046: 763F  ADDI           R3, R0, -1                     ; line 74
+0047: 9605  SW             R3, [R0+5]                     ; line 75
+0048: 8402  LW             R2, [R0+2]                     ; line 77
+0049: 8604  LW             R3, [R0+4]                     ; line 78
+004A: 0498  ADD            R2, R2, R3                     ; line 79
+004B: B401  BNE            R2, R0, 1                      ; line 80
+004C: C052  JMP            left_wall                      ; line 80
+004D: 7807  ADDI           R4, R0, 7                      ; line 81
+004E: B501  BNE            R2, R4, 1                      ; line 82
+004F: C05C  JMP            right_wall                     ; line 82
+0050: 9402  SW             R2, [R0+2]                     ; line 83
+0051: C076  JMP            render                         ; line 84
+0052: 8603  LW             R3, [R0+3]                     ; line 86
+0053: 8800  LW             R4, [R0+0]                     ; line 87
+0054: EAE0  COLLISION_CHK  R5, R3, R4                     ; line 88
+0055: BA01  BNE            R5, R0, 1                      ; line 89
+0056: C06C  JMP            goal_p2                        ; line 89
+0057: 7601  ADDI           R3, R0, 1                      ; line 90
+0058: 9604  SW             R3, [R0+4]                     ; line 91
+0059: 7401  ADDI           R2, R0, 1                      ; line 92
+005A: 9402  SW             R2, [R0+2]                     ; line 93
+005B: C076  JMP            render                         ; line 94
+005C: 8603  LW             R3, [R0+3]                     ; line 96
+005D: 8801  LW             R4, [R0+1]                     ; line 97
+005E: EAE0  COLLISION_CHK  R5, R3, R4                     ; line 98
+005F: BA01  BNE            R5, R0, 1                      ; line 99
+0060: C066  JMP            goal_p1                        ; line 99
+0061: 763F  ADDI           R3, R0, -1                     ; line 100
+0062: 9604  SW             R3, [R0+4]                     ; line 101
+0063: 7406  ADDI           R2, R0, 6                      ; line 102
+0064: 9402  SW             R2, [R0+2]                     ; line 103
+0065: C076  JMP            render                         ; line 104
+0066: 8607  LW             R3, [R0+7]                     ; line 106
+0067: 76C1  ADDI           R3, R3, 1                      ; line 107
+0068: 9607  SW             R3, [R0+7]                     ; line 108
+0069: 9791  SW             R3, [R6+17]                    ; line 109
+006A: 743F  ADDI           R2, R0, -1                     ; line 110
+006B: C071  JMP            reset_ball                     ; line 111
+006C: 8608  LW             R3, [R0+8]                     ; line 113
+006D: 76C1  ADDI           R3, R3, 1                      ; line 114
+006E: 9608  SW             R3, [R0+8]                     ; line 115
+006F: 9792  SW             R3, [R6+18]                    ; line 116
+0070: 7401  ADDI           R2, R0, 1                      ; line 117
+0071: 9404  SW             R2, [R0+4]                     ; line 119
+0072: 7404  ADDI           R2, R0, 4                      ; line 120
+0073: 9402  SW             R2, [R0+2]                     ; line 121
+0074: 7403  ADDI           R2, R0, 3                      ; line 122
+0075: 9403  SW             R2, [R0+3]                     ; line 123
+0076: 77C0  ADDI           R3, R7, 0                      ; line 125
+0077: 7400  ADDI           R2, R0, 0                      ; line 126
+0078: 7808  ADDI           R4, R0, 8                      ; line 127
+0079: 90C0  SW             R0, [R3+0]                     ; line 129
+007A: 76C1  ADDI           R3, R3, 1                      ; line 130
+007B: 7481  ADDI           R2, R2, 1                      ; line 131
+007C: A501  BEQ            R2, R4, 1                      ; line 132
+007D: C079  JMP            clear_rows                     ; line 132
+007E: 8400  LW             R2, [R0+0]                     ; line 133
+007F: 74BF  ADDI           R2, R2, -1                     ; line 134
+0080: 7603  ADDI           R3, R0, 3                      ; line 135
+0081: 09D0  ADD            R4, R7, R2                     ; line 137
+0082: 7A01  ADDI           R5, R0, 1                      ; line 138
+0083: 9B00  SW             R5, [R4+0]                     ; line 139
+0084: 7481  ADDI           R2, R2, 1                      ; line 140
+0085: 76FF  ADDI           R3, R3, -1                     ; line 141
+0086: A601  BEQ            R3, R0, 1                      ; line 142
+0087: C081  JMP            p1_draw                        ; line 142
+0088: 8401  LW             R2, [R0+1]                     ; line 143
+0089: 74BF  ADDI           R2, R2, -1                     ; line 144
+008A: 09D0  ADD            R4, R7, R2                     ; line 146
+008B: 8B00  LW             R5, [R4+0]                     ; line 147
+008C: F601  LUI            R3, 1                          ; line 148
+008D: 3B58  OR             R5, R5, R3                     ; line 149
+008E: 9B00  SW             R5, [R4+0]                     ; line 150
+008F: 7481  ADDI           R2, R2, 1                      ; line 151
+0090: 09D0  ADD            R4, R7, R2                     ; line 152
+0091: 8B00  LW             R5, [R4+0]                     ; line 153
+0092: F601  LUI            R3, 1                          ; line 154
+0093: 3B58  OR             R5, R5, R3                     ; line 155
+0094: 9B00  SW             R5, [R4+0]                     ; line 156
+0095: 7481  ADDI           R2, R2, 1                      ; line 157
+0096: 09D0  ADD            R4, R7, R2                     ; line 158
+0097: 8B00  LW             R5, [R4+0]                     ; line 159
+0098: F601  LUI            R3, 1                          ; line 160
+0099: 3B58  OR             R5, R5, R3                     ; line 161
+009A: 9B00  SW             R5, [R4+0]                     ; line 162
+009B: 8402  LW             R2, [R0+2]                     ; line 164
+009C: 8690  LW             R3, [R2+16]                    ; line 165
+009D: 8403  LW             R2, [R0+3]                     ; line 166
+009E: 09D0  ADD            R4, R7, R2                     ; line 167
+009F: 8B00  LW             R5, [R4+0]                     ; line 168
+00A0: 3B58  OR             R5, R5, R3                     ; line 169
+00A1: 9B00  SW             R5, [R4+0]                     ; line 170
+00A2: C006  JMP            game                           ; line 171

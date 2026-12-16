@@ -1,0 +1,10 @@
+{
+  "main": 4,
+  "check_current": 22,
+  "check_move": 36,
+  "go_down": 46,
+  "go_up": 49,
+  "advance": 51,
+  "no_up_flag": 58,
+  "idle": 60
+}

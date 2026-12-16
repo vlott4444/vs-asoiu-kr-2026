@@ -1,0 +1,14 @@
+test_elevator_internal_and_external_calls (test_reference.IntegrationTests.test_elevator_internal_and_external_calls) ... ok
+test_elevator_multiple_concurrent_requests (test_reference.IntegrationTests.test_elevator_multiple_concurrent_requests) ... ok
+test_firmware_binary_hex_consistency (test_reference.IntegrationTests.test_firmware_binary_hex_consistency) ... ok
+test_full_isa (test_reference.IntegrationTests.test_full_isa) ... ok
+test_instruction_encoding_reference (test_reference.IntegrationTests.test_instruction_encoding_reference) ... ok
+test_pong_collision_and_anti_collision (test_reference.IntegrationTests.test_pong_collision_and_anti_collision) ... ok
+test_pong_input_matrix_and_scoring (test_reference.IntegrationTests.test_pong_input_matrix_and_scoring) ... ok
+test_pong_long_run_bounds (test_reference.IntegrationTests.test_pong_long_run_bounds) ... ok
+test_sort (test_reference.IntegrationTests.test_sort) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.188s
+
+OK

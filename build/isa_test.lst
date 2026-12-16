@@ -1,0 +1,25 @@
+0000: 720D  ADDI           R1, R0, 13                     ; line 3
+0001: 7405  ADDI           R2, R0, 5                      ; line 4
+0002: 0650  ADD            R3, R1, R2                     ; line 5
+0003: 9614  SW             R3, [R0+20]                    ; line 6
+0004: 8814  LW             R4, [R0+20]                    ; line 7
+0005: 1B10  SUB            R5, R4, R2                     ; line 8
+0006: 2C50  AND            R6, R1, R2                     ; line 9
+0007: 3C50  OR             R6, R1, R2                     ; line 10
+0008: 4C50  XOR            R6, R1, R2                     ; line 11
+0009: 5C80  NOT            R6, R2                         ; line 12
+000A: 6C88  SLT            R6, R2, R1                     ; line 13
+000B: BA41  BNE            R5, R1, 1                      ; line 14
+000C: C00E  JMP            branch_ok                      ; line 14
+000D: D000  HALT                                          ; line 15
+000E: A881  BEQ            R4, R2, 1                      ; line 17
+000F: C011  JMP            good                           ; line 17
+0010: D000  HALT                                          ; line 18
+0011: 7203  ADDI           R1, R0, 3                      ; line 20
+0012: 7404  ADDI           R2, R0, 4                      ; line 21
+0013: EE50  COLLISION_CHK  R7, R1, R2                     ; line 22
+0014: 9E15  SW             R7, [R0+21]                    ; line 23
+0015: 7201  ADDI           R1, R0, 1                      ; line 24
+0016: EE50  COLLISION_CHK  R7, R1, R2                     ; line 25
+0017: 9E16  SW             R7, [R0+22]                    ; line 26
+0018: D000  HALT                                          ; line 27

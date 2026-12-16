@@ -1,0 +1,18 @@
+{
+  "game": 6,
+  "p1_down": 18,
+  "p2_up": 28,
+  "p2_down": 38,
+  "timer": 48,
+  "top_wall": 63,
+  "bottom_wall": 68,
+  "horizontal": 72,
+  "left_wall": 82,
+  "right_wall": 92,
+  "goal_p1": 102,
+  "goal_p2": 108,
+  "reset_ball": 113,
+  "render": 118,
+  "clear_rows": 121,
+  "p1_draw": 129
+}
