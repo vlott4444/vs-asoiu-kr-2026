@@ -8,6 +8,14 @@
 .text
     LI R1, 0xF000
     LI R7, 0xF020
+    ; Reset logical state on CPU reset. RAM initialization is not a reset.
+    SW R0, [R0+0]
+    SW R0, [R0+1]
+    LI R2, 1
+    SW R2, [R0+2]
+    SW R0, [R0+3]
+    SW R0, [R0+4]
+    SW R0, [R7+0]
 main:
     LW R2, [R7+2]            ; normalize new requests to four bits
     LW R3, [R0+1]

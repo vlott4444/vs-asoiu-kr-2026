@@ -9,6 +9,6 @@ test_pong_long_run_bounds (test_reference.IntegrationTests.test_pong_long_run_bo
 test_sort (test_reference.IntegrationTests.test_sort) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.188s
+Ran 9 tests in 0.162s
 
 OK

@@ -106,12 +106,14 @@ class IntegrationTests(unittest.TestCase):
     def test_pong_collision_and_anti_collision(self):
         p = model('pong', tick_div=500)
         # Force the next physics step to check left paddle at y=3.
+        p.run(80)  # Execute startup RAM initialization first.
         p.ram[0] = 3
         p.ram[2] = 1
         p.ram[3] = 2
         p.ram[4] = 0xFFFF
         p.ram[5] = 1
-        p.run(1200)
+        p.run(650, stop=lambda x: x.ram[2] == 1 and x.ram[4] == 1)
+        self.assertEqual(p.ram[4], 1, 'Paddle must reverse horizontal direction')
         self.assertEqual(p.score[1], 0, 'Paddle should reflect close ball')
         # A miss and score are also covered by normal game progression.
 

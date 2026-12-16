@@ -2,61 +2,68 @@
 0001: FFE0  LUI            R7, 480                        ; line 10
 0002: 7FDF  ADDI           R7, R7, 31                     ; line 10
 0003: 7FC1  ADDI           R7, R7, 1                      ; line 10
-0004: 85C2  LW             R2, [R7+2]                     ; line 12
-0005: 8601  LW             R3, [R0+1]                     ; line 13
-0006: 36D0  OR             R3, R3, R2                     ; line 14
-0007: 9601  SW             R3, [R0+1]                     ; line 15
-0008: 8440  LW             R2, [R1+0]                     ; line 16
-0009: 9442  SW             R2, [R1+2]                     ; line 17
-000A: 85D0  LW             R2, [R7+16]                    ; line 18
-000B: 8603  LW             R3, [R0+3]                     ; line 19
-000C: B4C1  BNE            R2, R3, 1                      ; line 20
-000D: C004  JMP            main                           ; line 20
-000E: 9403  SW             R2, [R0+3]                     ; line 21
-000F: 8400  LW             R2, [R0+0]                     ; line 22
-0010: 8604  LW             R3, [R0+4]                     ; line 23
-0011: B601  BNE            R3, R0, 1                      ; line 24
-0012: C016  JMP            check_current                  ; line 24
-0013: 9004  SW             R0, [R0+4]                     ; line 25
-0014: 95C0  SW             R2, [R7+0]                     ; line 26
-0015: C004  JMP            main                           ; line 27
-0016: 7890  ADDI           R4, R2, 16                     ; line 29
-0017: 8B00  LW             R5, [R4+0]                     ; line 30
-0018: 8601  LW             R3, [R0+1]                     ; line 31
-0019: 2CE8  AND            R6, R3, R5                     ; line 32
-001A: BC01  BNE            R6, R0, 1                      ; line 33
-001B: C024  JMP            check_move                     ; line 33
-001C: 5B40  NOT            R5, R5                         ; line 34
-001D: 26E8  AND            R3, R3, R5                     ; line 35
-001E: 9601  SW             R3, [R0+1]                     ; line 36
-001F: 7601  ADDI           R3, R0, 1                      ; line 37
-0020: 9604  SW             R3, [R0+4]                     ; line 38
-0021: 7488  ADDI           R2, R2, 8                      ; line 39
-0022: 95C0  SW             R2, [R7+0]                     ; line 40
-0023: C004  JMP            main                           ; line 41
-0024: 8601  LW             R3, [R0+1]                     ; line 43
-0025: B601  BNE            R3, R0, 1                      ; line 44
-0026: C03C  JMP            idle                           ; line 44
-0027: 8802  LW             R4, [R0+2]                     ; line 45
-0028: 7A03  ADDI           R5, R0, 3                      ; line 46
-0029: B541  BNE            R2, R5, 1                      ; line 47
-002A: C02E  JMP            go_down                        ; line 47
-002B: B401  BNE            R2, R0, 1                      ; line 48
-002C: C031  JMP            go_up                          ; line 48
-002D: C033  JMP            advance                        ; line 49
-002E: 783F  ADDI           R4, R0, -1                     ; line 51
-002F: 9802  SW             R4, [R0+2]                     ; line 52
-0030: C033  JMP            advance                        ; line 53
-0031: 7801  ADDI           R4, R0, 1                      ; line 55
-0032: 9802  SW             R4, [R0+2]                     ; line 56
-0033: 04A0  ADD            R2, R2, R4                     ; line 58
-0034: 9400  SW             R2, [R0+0]                     ; line 59
-0035: 7484  ADDI           R2, R2, 4                      ; line 60
-0036: 7A01  ADDI           R5, R0, 1                      ; line 61
-0037: A941  BEQ            R4, R5, 1                      ; line 62
-0038: C03A  JMP            no_up_flag                     ; line 62
-0039: 7490  ADDI           R2, R2, 16                     ; line 63
-003A: 95C0  SW             R2, [R7+0]                     ; line 65
-003B: C004  JMP            main                           ; line 66
-003C: 95C0  SW             R2, [R7+0]                     ; line 68
-003D: C004  JMP            main                           ; line 69
+0004: 9000  SW             R0, [R0+0]                     ; line 12
+0005: 9001  SW             R0, [R0+1]                     ; line 13
+0006: 7401  ADDI           R2, R0, 1                      ; line 14
+0007: 9402  SW             R2, [R0+2]                     ; line 15
+0008: 9003  SW             R0, [R0+3]                     ; line 16
+0009: 9004  SW             R0, [R0+4]                     ; line 17
+000A: 91C0  SW             R0, [R7+0]                     ; line 18
+000B: 85C2  LW             R2, [R7+2]                     ; line 20
+000C: 8601  LW             R3, [R0+1]                     ; line 21
+000D: 36D0  OR             R3, R3, R2                     ; line 22
+000E: 9601  SW             R3, [R0+1]                     ; line 23
+000F: 8440  LW             R2, [R1+0]                     ; line 24
+0010: 9442  SW             R2, [R1+2]                     ; line 25
+0011: 85D0  LW             R2, [R7+16]                    ; line 26
+0012: 8603  LW             R3, [R0+3]                     ; line 27
+0013: B4C1  BNE            R2, R3, 1                      ; line 28
+0014: C00B  JMP            main                           ; line 28
+0015: 9403  SW             R2, [R0+3]                     ; line 29
+0016: 8400  LW             R2, [R0+0]                     ; line 30
+0017: 8604  LW             R3, [R0+4]                     ; line 31
+0018: B601  BNE            R3, R0, 1                      ; line 32
+0019: C01D  JMP            check_current                  ; line 32
+001A: 9004  SW             R0, [R0+4]                     ; line 33
+001B: 95C0  SW             R2, [R7+0]                     ; line 34
+001C: C00B  JMP            main                           ; line 35
+001D: 7890  ADDI           R4, R2, 16                     ; line 37
+001E: 8B00  LW             R5, [R4+0]                     ; line 38
+001F: 8601  LW             R3, [R0+1]                     ; line 39
+0020: 2CE8  AND            R6, R3, R5                     ; line 40
+0021: BC01  BNE            R6, R0, 1                      ; line 41
+0022: C02B  JMP            check_move                     ; line 41
+0023: 5B40  NOT            R5, R5                         ; line 42
+0024: 26E8  AND            R3, R3, R5                     ; line 43
+0025: 9601  SW             R3, [R0+1]                     ; line 44
+0026: 7601  ADDI           R3, R0, 1                      ; line 45
+0027: 9604  SW             R3, [R0+4]                     ; line 46
+0028: 7488  ADDI           R2, R2, 8                      ; line 47
+0029: 95C0  SW             R2, [R7+0]                     ; line 48
+002A: C00B  JMP            main                           ; line 49
+002B: 8601  LW             R3, [R0+1]                     ; line 51
+002C: B601  BNE            R3, R0, 1                      ; line 52
+002D: C043  JMP            idle                           ; line 52
+002E: 8802  LW             R4, [R0+2]                     ; line 53
+002F: 7A03  ADDI           R5, R0, 3                      ; line 54
+0030: B541  BNE            R2, R5, 1                      ; line 55
+0031: C035  JMP            go_down                        ; line 55
+0032: B401  BNE            R2, R0, 1                      ; line 56
+0033: C038  JMP            go_up                          ; line 56
+0034: C03A  JMP            advance                        ; line 57
+0035: 783F  ADDI           R4, R0, -1                     ; line 59
+0036: 9802  SW             R4, [R0+2]                     ; line 60
+0037: C03A  JMP            advance                        ; line 61
+0038: 7801  ADDI           R4, R0, 1                      ; line 63
+0039: 9802  SW             R4, [R0+2]                     ; line 64
+003A: 04A0  ADD            R2, R2, R4                     ; line 66
+003B: 9400  SW             R2, [R0+0]                     ; line 67
+003C: 7484  ADDI           R2, R2, 4                      ; line 68
+003D: 7A01  ADDI           R5, R0, 1                      ; line 69
+003E: A941  BEQ            R4, R5, 1                      ; line 70
+003F: C041  JMP            no_up_flag                     ; line 70
+0040: 7490  ADDI           R2, R2, 16                     ; line 71
+0041: 95C0  SW             R2, [R7+0]                     ; line 73
+0042: C00B  JMP            main                           ; line 74
+0043: 95C0  SW             R2, [R7+0]                     ; line 76
+0044: C00B  JMP            main                           ; line 77

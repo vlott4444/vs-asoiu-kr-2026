@@ -11,6 +11,22 @@
     LI R1, 0xF000
     LI R6, 0xF020
     LI R7, 0xF010
+    ; Reinitialize RAM state on soft reset (RAM itself is not reset by rst).
+    LI R2, 3
+    SW R2, [R0+0]
+    SW R2, [R0+1]
+    SW R2, [R0+3]
+    LI R2, 4
+    SW R2, [R0+2]
+    LI R2, -1
+    SW R2, [R0+4]
+    LI R2, 1
+    SW R2, [R0+5]
+    SW R0, [R0+6]
+    SW R0, [R0+7]
+    SW R0, [R0+8]
+    SW R0, [R6+17]
+    SW R0, [R6+18]
 game:
     LW R2, [R1+0]
     SW R2, [R1+2]
