@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+docs/_render/
+docs/_contact.png
+waveforms/*.vcd
+build/*.vvp
+build/interactive_*/
+.DS_Store
