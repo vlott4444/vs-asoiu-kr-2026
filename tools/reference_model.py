@@ -19,6 +19,9 @@ class SoCModel:
         self.tick = 0
         self.tick_div = tick_div
         self.matrix = [0] * 8
+        self.staging_matrix = [0] * 8
+        self.ball = [4, 3]
+        self.staging_ball = [4, 3]
         self.lift = 0
         self.score = [0, 0]
         self.halted = False
@@ -39,10 +42,11 @@ class SoCModel:
         if address == 0xF001: return int(self.pending != 0)
         if address == 0xF020: return self.lift
         if address == 0xF022: return ((self.pending >> 4) | (self.pending >> 8)) & 15
+        if address in (0xF019, 0xF01A): return self.staging_ball[address - 0xF019]
         if address == 0xF030: return self.tick
         if address == 0xF031: return self.score[0]
         if address == 0xF032: return self.score[1]
-        if 0xF010 <= address <= 0xF017: return self.matrix[address - 0xF010]
+        if 0xF010 <= address <= 0xF017: return self.staging_matrix[address - 0xF010]
         return 0
 
     def write(self, address, data):
@@ -52,7 +56,12 @@ class SoCModel:
         elif address == 0xF002:
             self.pending &= ~data
         elif 0xF010 <= address <= 0xF017:
-            self.matrix[address - 0xF010] = data & 255
+            self.staging_matrix[address - 0xF010] = data & 255
+        elif address == 0xF018:
+            self.matrix[:] = self.staging_matrix
+            self.ball[:] = self.staging_ball
+        elif address in (0xF019, 0xF01A):
+            self.staging_ball[address - 0xF019] = data & 7
         elif address == 0xF020:
             self.lift = data
             self.event_history.append((self.steps, 'lift', data))

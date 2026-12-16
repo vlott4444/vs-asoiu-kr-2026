@@ -65,7 +65,10 @@ instruction, so no architectural flags register is required.
 | F000 | R | Pending keyboard events, bit-mask |
 | F001 | R | `pending != 0` |
 | F002 | W | ACK mask, cleared bits; newly arriving events preserved |
-| F010..F017 | R/W | LED matrix row 0..7, bits 0..7 = x=0..7 |
+| F010..F017 | R/W | Backbuffer LED matrix row 0..7, bits 0..7 = x=0..7 |
+| F018 | W | Atomically publish LED rows and ball X/Y coordinates |
+| F019 | R/W | Staging ball X coordinate (0..7), published on F018 |
+| F01A | R/W | Staging ball Y coordinate (0..7), published on F018 |
 | F020 | R/W | Lift state: floor [1:0], moving bit2, door bit3, up bit4 |
 | F022 | R | Normalized lift calls: pending[7:4] OR pending[11:8] |
 | F030 | R | Free-running 16-bit tick count, rollover allowed |
@@ -87,3 +90,24 @@ bits4..7 internal elevator calls for floors 0..3, bits8..11 hall calls.
 | First sort conditional branch (`BEQ R5,R0,no_swap` inversion) | `BA01` |
 
 A separate test checks these constants in `tests/test_reference.py`.
+
+## Pong flight model
+
+Ball state is kept in RAM: `x=RAM[2]`, `y=RAM[3]`, `dx=RAM[4]`
+(`-1` or `+1`), `dy=RAM[5]` (`-1`, `0`, `+1`). `RAM[10]` selects
+shallow vertical motion, which advances `y` on alternating ball ticks;
+`RAM[11]` stores the alternating phase. This gives horizontal,
+shallow up/down and steep up/down trajectories without extra opcodes.
+
+When `COLLISION_CHK` reports a hit, firmware changes `dx` and sets `dy`
+from the impact row relative to the paddle centre: `-1` top, `0`
+centre, `+1` bottom. Successful edge hits alternate between shallow
+and steep movement using `RAM[12]`. A miss increments the relevant
+score **only after the ball has been visible in border column 0 or 7**,
+resets the ball, and uses `RAM[9]` to select the next of five
+serve patterns. The top and bottom rows (0 and 7) are also visible before
+vertical reflection. A three-tick serve pause is kept in `RAM[13]`.
+Ball coordinates are staged at MMIO `F019/F01A` and published together
+with the LED matrix on `F018`, so the Pygame bridge draws a distinct
+circle even if the ball overlaps a paddle. The simulator frontend only forwards keys and displays
+MMIO LED/score output; it does not calculate ball physics.

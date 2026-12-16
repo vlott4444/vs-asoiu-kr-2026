@@ -31,7 +31,8 @@ def main():
         build_args=['-g2012'],
         always=True,
     )
-    simulator.test(hdl_toplevel='tb_interactive', test_module='interactive')
+    # The firmware paths in RTL are relative to the project root.
+    simulator.test(hdl_toplevel='tb_interactive', test_module='interactive', test_dir=ROOT)
     return 0
 
 

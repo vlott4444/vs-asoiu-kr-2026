@@ -9,6 +9,8 @@ module soc_top #(
     input wire key_valid,
     input wire [15:0] key_data,
     output wire [63:0] led_matrix,
+    output wire [2:0] ball_x,
+    output wire [2:0] ball_y,
     output wire [15:0] lift_state,
     output wire [7:0] score_p1,
     output wire [7:0] score_p2,
@@ -37,7 +39,8 @@ module soc_top #(
         .clk(clk), .rst(rst), .address(addr), .write_data(data_out),
         .write_enable(data_we && mmio_sel), .read_data(mmio_rdata),
         .key_valid(key_valid), .key_data(key_data),
-        .led_matrix(led_matrix), .lift_state(lift_state),
+        .led_matrix(led_matrix), .ball_x(ball_x), .ball_y(ball_y),
+        .lift_state(lift_state),
         .score_p1(score_p1), .score_p2(score_p2),
         .tick_count(tick_count), .pending_events(pending_events)
     );
